@@ -32,6 +32,18 @@ export const trailingSlash = 'always' as const
 
 export const load: PageLoad = ({ params }) => {
 	const path = params.path?.replace(/\/+$/, '') ?? ''
-	const to = path ? `/handbook/${path}/` : '/handbook/vision-mission-principles/'
+	/** Sections moved to /handbook/rfcs/ by the Round 1 decisions (2026-12-25). */
+	const rfcSlugs = new Set([
+		'assessment',
+		'credentials',
+		'verification',
+		'incentive-economy',
+		'governance',
+	])
+	const to = !path
+		? '/handbook/vision-mission-principles/'
+		: rfcSlugs.has(path)
+			? `/handbook/rfcs/${path}/`
+			: `/handbook/${path}/`
 	return { to }
 }

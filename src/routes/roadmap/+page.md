@@ -1,59 +1,53 @@
 ---
 title: Development Roadmap
-description: Phase 0 documentation through Phase 4 global scale for Klados.
+description: Phase 0 documentation, the lean Phase 1 MVP in Founding Steward Mode, and later phases for Klados.
 ---
 
-Klados is built in deliberate phases. The immediate focus is Phase 0 (this documentation site) and a lean Phase 1 MVP in Computer Science and Mathematics.
+Klados is built in deliberate phases. The immediate focus is Phase 0 (this documentation site) and a lean Phase 1 MVP in Computer Science and Mathematics. The detailed Phase 1 specification is in [Section 14](/handbook/roadmap-phases/).
 
 ## Phase 0 — Documentation & Foundation (current)
 
 Before application code, establish the structural rules and technical foundation:
 
 - Publish and maintain the Klados Handbook as the single source of truth.
-- Initialize the chosen environment (SvelteKit, Bun, ElysiaJS, SurrealDB) as documented in Section 12 (still needs drafting).
-- Define the SurrealDB schema for the knowledge graph and version-control AI prompts (“Evidence-First Standard”) for content ingestion and exam generation.
+- Resolve the Handbook’s open issues, including the Round 2 review.
+- Keep the Phase 1 stack and schema documented in [Section 12](/handbook/technology-stack/) and [Section 5](/handbook/knowledge-graph/).
 
 **You are here:** this public docs site is Phase 0.
 
-## Phase 1 — MVP: Computer Science + Mathematics
+## Phase 1 — MVP: Founding Steward Mode
 
-Do not map all human knowledge at once. MVP domains are **Computer Science** and **Mathematics** — objective fields with abundant open content and direct employer demand.
+MVP domains are **Computer Science** and **Mathematics**.
 
-Core MVP features:
+- **Founding Steward Mode:** an admin creates nodes, adds content, and connects nodes (AI-assisted or manual), with a public audit log and a transparent curator rubric (for example, 3 merged content pull requests → trusted curator).
+- **Zero content locking, optional login:** all nodes and content are publicly readable logged out, with browser-local progress and notes (`localStorage` + JSON export). Optional cloud login syncs strictly private Markdown notes and progress (≤50 KB/note, ≤500 notes/user, zero file uploads, Turnstile + rate limits). Cloud accounts are 18+ in Phase 1.
+- **Zero user-triggered LLM calls.** Hosted on existing Hetzner/Dokploy infrastructure with a $20–30/month hard cap on admin AI curation.
+- **No serious exams or tests and no coins in Phase 1.** Assessment, credentials, verification, incentives, and governance are [RFCs — Phase 2+ / Not in Phase 1](/handbook/rfcs/).
+- **Founder-funded** in Phase 1–2.
 
-- AI-powered diagnostic onboarding (10–15 adaptive questions → Starting Graph)
-- Interactive knowledge graph dashboard
-- External content ingestion pipeline (YouTube / MOOCs / open PDFs; metadata only)
-- Security Circles for anti-fraud
-- Competency-based assessment (90%+ mastery; unique AI exams; multi-reviewer projects)
-- Verifiable credentials with blockchain snapshots
-- B2B Job Profiles as the revenue engine
+**Graduate to Phase 2** at ≥100 published nodes, ≥200 active logged-in learners, and ≥10 vetted contributors.
 
-## Phase 2 — Domain Expansion & Offline
+## Phase 2 — Community Curation
 
-Once MVP hiring outcomes are proven:
+- Vetted contributors and trusted curators share curation under the public rubric and audit log.
+- Domain expansion and offline support for Klados-owned CC text, notes, and progress can be considered.
+- Multilingual labels (BCP-47, including Malayalam `ml`) are part of the schema from Day 1.
 
-- Expand the graph to physics, biology, humanities, and more
-- Tauri offline desktop client (cached content, local assessment subset, sync on reconnect)
-- Multilingual support and regional-creator prioritization
+**Graduate to Phase 3** at ≥1,000 MAU, ≥30% weekly return, and ≥3–5 pilot employers requesting verified proof.
 
-## Phase 3 — Creator Economy & Governance
+## Phase 3 — Verified Mastery & Credentials
 
-- Internal content uploads by verified creators
-- Platform coins and compensation for top reviewers/creators, funded by B2B revenue
-- API access for universities and enterprise partners
+- Verified mastery and credentials, designed from the Phase 2+ RFCs.
+- Strictly non-learner B2B, partner, and grant revenue.
+- Contributor compensation and any incentive design remain RFC proposals ([Incentive & Economy](/handbook/rfcs/incentive-economy/)).
 
 ## Phase 4 — Global Scale & Recognition
 
-- Sponsored practical-lab partnerships (wet labs, robotics, manufacturing)
-- Official Course Profiles recognized by governments and universities
-- Solidify Klados as a universal education layer bridging digital and physical learning
-
-:::note[From notebook discussion]
-Immediate focus should stay on Phase 1: graph database, AI ingestion/assessment, peer review, and corporate Job Profiles for CS + Math. Prove that a “Klados Level 15” hire can outperform traditional screening before expanding horizontally.
-:::
+- Sponsored practical-lab partnerships (wet labs, robotics, manufacturing).
+- Curriculum mappings offered as unofficial references, not statutory equivalences.
+- Klados as a universal education layer bridging digital and physical learning.
 
 ## Related
 
-- [Section 14 stub](/handbook/roadmap-phases/) — detailed milestones and exit criteria still need drafting
+- [Section 14 — Phased Development Roadmap](/handbook/roadmap-phases/) — Phase 1 specification and graduation triggers
 - [Status dashboard](/status/)

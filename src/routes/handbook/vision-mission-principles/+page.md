@@ -59,16 +59,20 @@ These are non-negotiable beliefs that shape every decision, every line of code, 
 
 Core learning, assessments, progression, credentials, and all knowledge-graph features remain 100% free for every learner at all times. This is non-negotiable.
 
-To cover operational costs, pay content creators fairly, and sustain growth, the platform will evolve a healthy, autonomous economy that never charges learners. Revenue will come exclusively from:
+Klados never charges learners — not for access, and not for anything sold alongside it. There are no learner-facing paid goods, premium tiers, or paid add-ons.
 
-- Recruitment and talent-matching fees from companies using verified job profiles and direct hiring pipelines.
-- Partnership fees from e-commerce vendors and digital-goods providers in the optional marketplace.
-- Sales of optional digital goods (premium simulation templates, advanced project kits, certification branding tools, etc.).
-- Sponsored practical-lab partnerships with independent companies, universities, and research labs (they pay to offer hands-on experiences; learners access them at no cost).
-- Enterprise integration licenses for universities and organizations wanting custom course-profile mappings or analytics (optional).
-- Future community-voted revenue models that align with the mission.
+**How each phase is funded:**
 
-This creates a self-sustaining flywheel: learners thrive for free → companies and partners pay for access to verified talent → creators and reviewers are compensated → the platform funds its own growth.
+- **Phase 1–2: founder-funded.** The founder covers hosting and operating costs. Phase 1 runs on existing Hetzner/Dokploy infrastructure, and admin AI curation is hard-capped at $20–30/month (see [Section 14](/handbook/roadmap-phases/) and [Section 16](/handbook/risks/)).
+- **Phase 3+: strictly non-learner revenue** from businesses, partners, and grants. Nothing in this list is sold to learners:
+  - Recruitment and talent-matching fees paid by companies that use verified hiring pipelines.
+  - Partnership fees paid by partner organisations.
+  - Grants from foundations and public programmes.
+  - Sponsored practical-lab partnerships with independent companies, universities, and research labs (the partner pays to offer hands-on experiences; learners take part at no cost).
+  - Enterprise integration licences paid by universities and organisations that want custom curriculum mappings or analytics.
+  - Future community-proposed revenue models, only if they are paid by non-learners and align with the mission.
+
+This creates a self-sustaining flywheel: learners thrive for free → companies, partners, and grant-makers fund operations → contributors can be supported → the platform funds its own growth.
 
 :::note[From notebook discussion]
 Funding hopes such as waived YouTube ads, perpetual free infrastructure, or philanthropic rescue are fragile at global scale. The durable strategy already in this section is the B2B flywheel: prove that verified mastery levels are a better hiring signal than traditional pedigree, then fund operations from companies that benefit — not from learners. Charity and goodwill may accelerate development, but they are not the survival model.
@@ -84,12 +88,16 @@ AI handles scale and routine tasks. Verified humans retain final authority on qu
 
 ### 2.4.4 Radical Equality & Human-Centric Measurement
 
-We treat every individual as a human being first. There is zero classification or differentiation based on age, gender, ethnicity, financial status, family background, nationality, or any other demographic factor. All users are equal. The only metrics that matter are:
+We treat every individual as a human being first. There is zero classification or differentiation based on age, gender, ethnicity, financial status, family background, nationality, or any other demographic factor. All users are equal.
 
-1. Demonstrated knowledge and competency, and
-2. Humanitarian values (integrity, helpfulness, collaboration, ethical conduct).
+**Tag the content, not the person.** Klados labels learning material, never learners:
 
-Reputation, reviewer ranks, and advancement are earned solely through these two dimensions.
+- Every node carries a **Curriculum Stage** (`Primary | Secondary | Undergrad | Advanced`) and an **audience rating** (`universal` or `mature_topic`).
+- Klados does not profile learner behaviour. Suggested next steps come only from deterministic graph prerequisites and the curriculum stage the visitor chooses. There is no behavioural profiling, which keeps the design aligned with India DPDP Act §9(3) and US COPPA.
+- Phase 1 stores no age or date of birth. Anonymous visitors keep their chosen stage filter in browser `localStorage`.
+- Cloud accounts are limited to people aged **18+** in Phase 1, until verifiable parental consent (for example DigiLocker-based consent) is built in Phase 2+. See [Section 17](/handbook/legal-ip/).
+
+Where later phases measure contribution, they use demonstrated knowledge and competency, plus conduct such as integrity, helpfulness, and collaboration — never demographic data and never behavioural profiles.
 
 ### 2.4.5 Real-World Transformation Through Partnerships
 
