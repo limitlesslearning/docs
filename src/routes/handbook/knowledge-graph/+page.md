@@ -49,13 +49,13 @@ Every piece of knowledge is stored as a concept node. There are no separate tabl
 | `last_updated` | datetime | Freshness tracking |
 | `publication` | string | Editorial state: `draft` \| `reviewed` \| `published` |
 | `status` | string | Lifecycle: `active` \| `deprecated` \| `merged` \| `split` |
-| `superseded_by` | array<record(concept)> | Replacement concept(s) when `status` is `deprecated`, `merged`, or `split` (empty while `active`) |
+| `superseded_by` | array<record<concept>> | Replacement concept(s) when `status` is `deprecated`, `merged`, or `split` (empty while `active`) |
 | `deleted_at` | option<datetime> | Soft-delete marker (see 5.6.2) |
 | `tags` | array\<string\> | Search/filtering, e.g. `["vector", "machine-learning"]` |
 
 ### Resources: one model
 
-Concepts do **not** embed learning materials. Linked resources live only in the `resource` / `content_link` model described in [Section 6](/handbook/content-system/), which relates a concept to a resource. The earlier embedded `learning_materials` array on `concept` is dropped, so there is a single place to add, edit, or remove a resource.
+Concepts do **not** embed learning materials. Linked resources live only in the `resource` table described in [Section 6](/handbook/content-system/). The `content_link` table is only the relation that links a `concept` to a `resource`; it is not a second resource model. The earlier embedded `learning_materials` array on `concept` is dropped, so there is a single place to add, edit, or remove a resource.
 
 Practice exercises, projects, and assessments are later-phase ideas and are not Phase 1 tables.
 
@@ -69,11 +69,18 @@ In SurrealDB 3.0 and later, a plain `TYPE object` rejects undeclared nested keys
 
 Graph content is public to read. Writes are limited to admins and curators. Learner data is private to its owner.
 
-Better Auth users are **not** SurrealDB record users, so `$auth` is not available for these checks. Session validation, role checks, and owner scoping are enforced centrally in the SvelteKit server hooks (`hooks.server.ts`), never route by route (Section 12.4). The application connects with a server-side database account, and every learner query is scoped with `WHERE user = $userId`, where `$userId` comes from the validated session.
+Better Auth users are **not** SurrealDB record users, so `$auth` is not available for these checks. Session validation, role checks, and owner scoping are enforced centrally in the SvelteKit server hooks (`hooks.server.ts`), never route by route (Section 12.4). Every learner query is scoped with `WHERE user = $userId`, where `$userId` comes from the validated session.
+
+The server uses **two SurrealDB clients**:
+
+- A **read-only public client** for published server-rendered (SSR) reads of the graph. Its database credentials cannot read `notes` or `progress` and cannot write, so a route bug cannot leak private learner notes.
+- An **authenticated read/write client**, used only after the session and role checks in `hooks.server.ts`, for learner notes and progress and for `/admin` edits.
+
+Accounts with the `admin` or `curator` role must use **Better Auth multi-factor authentication (MFA)**, with a TOTP app or a passkey (Section 12.3).
 
 | Table | Read | Write |
 | --- | --- | --- |
-| `concept`, `resource`, `content_link` | Public, including logged-out visitors (published records only) | `admin` and `curator` roles only, through `/admin` |
+| `concept`, `resource`, `content_link` (relation) | Public, including logged-out visitors (published records only) | `admin` and `curator` roles only, through `/admin` |
 | `progress`, `notes` | Owner only (`WHERE user = $userId`) | Owner only (`WHERE user = $userId`) |
 | `node_revision`, `audit_log` | Steward and curators; audit summaries may be published | Append-only, written by the server |
 
@@ -97,7 +104,8 @@ DEFINE FIELD publication ON concept TYPE string
     ASSERT $value IN ['draft', 'reviewed', 'published'] DEFAULT 'draft';
 DEFINE FIELD status ON concept TYPE string
     ASSERT $value IN ['active', 'deprecated', 'merged', 'split'] DEFAULT 'active';
-DEFINE FIELD superseded_by ON concept TYPE array<record(concept)> DEFAULT [];
+DEFINE FIELD superseded_by ON concept TYPE array<record<concept>> DEFAULT [];
+DEFINE FIELD tags ON concept TYPE array<string> DEFAULT [];
 DEFINE FIELD deleted_at ON concept TYPE option<datetime>;
 DEFINE FIELD difficulty_score ON concept TYPE float DEFAULT 0.5;
 DEFINE FIELD last_updated ON concept TYPE datetime DEFAULT time::now();
@@ -133,7 +141,7 @@ The direction is fixed everywhere: `(A)-[requires]->(B)` = “A depends on B”.
 
 ### Write-time DAG cycle detection
 
-The `requires` graph must stay a directed acyclic graph (DAG). Every `requires` edge write runs **inside a SurrealDB transaction**, and the application layer rejects the edge if `A = B` (a self-edge), or if B already requires A directly or transitively (that is, if A is reachable from B by following `->requires->`). The check and the write commit together, so two concurrent writes cannot combine into a cycle. A rejected write returns an error and is not recorded as a graph change. This applies to manual edits and to AI-assisted proposals accepted by the steward or a curator.
+The `requires` graph must stay a directed acyclic graph (DAG). Every `requires` edge write runs **inside a SurrealDB transaction**, and the application layer rejects the edge if `A = B` (a self-edge), or if B already requires A directly or transitively (that is, if A is reachable from B by following `->requires->`). Inside the same transaction, every `requires` mutation first runs `UPDATE graph_guard:requires SET n += 1` on a shared guard record. Two concurrent transactions that both touch the guard conflict, and one is retried, so it re-runs the cycle check against the committed graph. This prevents write skew, where two concurrent writes would each pass the check alone but together persist a cycle. A rejected write returns an error and is not recorded as a graph change. This applies to manual edits and to AI-assisted proposals accepted by the steward or a curator.
 
 ### Example edge
 
@@ -141,6 +149,8 @@ The `requires` graph must stay a directed acyclic graph (DAG). Every `requires` 
 -- (A)-[requires]->(B) means "A depends on B".
 -- Linear algebra depends on algebra fundamentals:
 BEGIN TRANSACTION;
+-- serialize requires mutations so concurrent writes conflict and retry
+UPDATE graph_guard:requires SET n += 1;
 -- application layer: reject if this is a self-edge or would create a cycle
 RELATE concept:math_linear_algebra_7 -> requires -> concept:math_algebra_3
     CONTENT {
@@ -204,7 +214,7 @@ Because SurrealDB is the sole canonical store, the safeguards that a Git history
 
 - **`node_revision`** (append-only) stores a snapshot of each node or edge before and after a change, with the actor and timestamp. A steward can roll a record back to an earlier revision.
 - **`audit_log`** (append-only) records who did what and when, including curator grants. Database rules reject updates and deletes on both tables.
-- Curator identities in published audit views are pseudonymized (Section 17).
+- **Pseudonymous actors from Day 1:** both tables store the actor only as a pseudonymous surrogate `actor_id`, which contains no personal data and no email. The mapping from `actor_id` to a person exists only on the `user` record. When an account is deleted, only that `user` record (and the person’s notes and progress) is erased, so the append-only tables never need to be changed and the remaining `actor_id` can no longer be linked to a person (Section 17.6).
 
 ### 5.6.2 Soft delete
 
@@ -216,7 +226,7 @@ Because SurrealDB is the sole canonical store, the safeguards that a Git history
 - **Daily encrypted off-box backups** of SurrealDB go to Cloudflare R2 or a Hetzner Storage Box.
 - A **restore drill** is run regularly to prove backups can be restored.
 - A **break-glass admin recovery** procedure covers loss of normal admin access.
-- Deleted personal data is purged from backups within 30 days (Section 17.6).
+- Backups use **rolling retention of 30 days or less**, so deleted personal data leaves all backups within 30 days (Section 17.6).
 
 ### 5.6.4 Evolution
 

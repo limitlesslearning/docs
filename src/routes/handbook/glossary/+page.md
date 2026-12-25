@@ -13,7 +13,7 @@ Concise Phase 1 draft, written with the Round 2 decisions approved on 2026-12-25
 | **`requires` edge** | A dependency edge. `(A)-[requires]->(B)` means “A depends on B”. |
 | **Curriculum Stage** | A tag on content: `Primary`, `Secondary`, `Undergrad`, or `Advanced`. It tags content, never the learner. |
 | **Tier** | An integer from 1 to 30 ordering concepts within the graph. |
-| **Resource / `content_link`** | The single model for material linked to a concept, such as a YouTube `video_id` with a Klados-authored title and notes ([Section 6](/handbook/content-system/)). |
+| **Resource (`resource`)** | The single table for material linked to a concept, such as a YouTube `video_id` with a Klados-authored title and notes ([Section 6](/handbook/content-system/)). |
 | **Founding Steward Mode** | Phase 1 operating mode in which an admin curates the graph through the `/admin` Steward UI ([Section 14](/handbook/roadmap-phases/)). |
 | **Steward-vetted curator grant** | Curator rights granted by the steward after vetting, recorded in `audit_log`. |
 | **Sole canonical store** | SurrealDB, the only authoritative store of the live graph. |

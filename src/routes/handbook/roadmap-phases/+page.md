@@ -39,7 +39,7 @@ Phase 1 is an ultra-lean MVP in **Computer Science** and **Mathematics**, starti
 
 - **Zero user-triggered LLM calls in Phase 1.** Learners never trigger an AI model.
 - Admin AI curation is allowed within a **hard spend cap of $20–30/month**, enforced by a provider-level billing cap, and every AI-assisted change is reviewed by a human.
-- Hosting uses one Dokploy container on the existing Hetzner infrastructure: SvelteKit 5 on Bun, Better Auth, and SurrealDB 3.1 (see [Section 12](/handbook/technology-stack/)).
+- Hosting uses one Dokploy container on the existing Hetzner infrastructure: SvelteKit (Svelte 5) on Bun, Better Auth, and SurrealDB 3.1 (see [Section 12](/handbook/technology-stack/)).
 
 ### Not in Phase 1
 

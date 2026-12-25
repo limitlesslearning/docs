@@ -18,7 +18,9 @@ Revised by the Round 2 decisions approved on 2026-12-25 and the locked licence s
 | Live SurrealDB graph: nodes, edges, Klados-authored content, and dynamic data | **Klados-stewarded.** Free to read for learners. **Not** open-sourced or published as a Git dataset. |
 | Synthetic fixture (`platform/db/fixtures/`, 10 nodes) | Ships with the platform engine so contributors and CI can boot it locally |
 
-The CC BY-SA 4.0 licence applies to the Handbook. It does not make the live graph an open dataset. Third-party material, including YouTube videos, is not relicensed by Klados. It stays under its owners’ terms and is shown only as an embed.
+The CC BY-SA 4.0 licence applies to the Handbook. It does not make the live graph an open dataset.
+
+**Curator licence grant:** the Developer Certificate of Origin covers Git contributions only, not edits made directly in SurrealDB. Curators other than Renoy who edit the graph through `/admin` therefore agree to a brief perpetual licence grant that lets Klados use, modify, and publish their SurrealDB edits as part of the Klados-stewarded graph. Third-party material, including YouTube videos, is not relicensed by Klados. It stays under its owners’ terms and is shown only as an embed.
 
 ## 17.2 YouTube Embeds
 
@@ -58,9 +60,9 @@ Klados concept explanations are original writing that explains the concept. They
 ## 17.6 Erasure & Data Rights
 
 - Account holders can export their notes and progress and can delete their account.
-- **Full erasure:** deleting an account removes the learner’s Better Auth personal data (such as email and session records) together with their notes and progress (GDPR Article 17 right to erasure, and equivalent DPDP rights).
-- **Backup purge:** deleted personal data is purged from encrypted backups within **30 days**.
-- **Audit-log pseudonymization:** curator and steward identifiers in audit records are pseudonymized when an account is erased, so the audit trail stays intact without keeping personal identifiers.
+- **Full erasure:** deleting an account removes the person’s `user` record and Better Auth personal data (such as email and session records), together with their notes and progress (GDPR Article 17 right to erasure, and equivalent DPDP rights).
+- **Append-only records:** from Day 1, `node_revision` and `audit_log` store only a pseudonymous surrogate `actor_id`, with no personal data or email. Erasure removes the `user` record that links `actor_id` to the person, so the append-only tables are never modified and the remaining identifier can no longer be linked to anyone.
+- **Backup retention:** encrypted backups use rolling retention of **30 days or less**, which enforces the rule that deleted personal data is purged from backups within **30 days**.
 - Phase 1 logged-out visitors have no saved progress on Klados servers.
 
 ## 17.7 Patents, Publications & Trademarks

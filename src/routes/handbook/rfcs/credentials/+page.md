@@ -33,10 +33,10 @@ Tiers are positive statements of how a claim was assured:
 
 ```surrealql
 DEFINE TABLE credential SCHEMAFULL;
-DEFINE FIELD learner ON credential TYPE record(user);
-DEFINE FIELD concept ON credential TYPE record(concept);
+DEFINE FIELD learner ON credential TYPE record<user>;
+DEFINE FIELD concept ON credential TYPE record<concept>;
 DEFINE FIELD score ON credential TYPE float;
-DEFINE FIELD reviewers ON credential TYPE array<record(user)>;
+DEFINE FIELD reviewers ON credential TYPE array<record<user>>;
 DEFINE FIELD assurance_tier ON credential TYPE string
     ASSERT $value IN ['Self-Guided', 'Peer-Reviewed', 'Oral-Defended'];
 DEFINE FIELD status ON credential TYPE string

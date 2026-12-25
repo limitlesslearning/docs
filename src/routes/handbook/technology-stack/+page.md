@@ -1,6 +1,6 @@
 ---
 title: 12. Technology Stack & System Architecture
-description: Phase 1 architecture — SvelteKit 5 on Bun, Better Auth, SurrealDB 3.1, Biome, a single Dokploy container on Hetzner, and plain youtube-nocookie embeds.
+description: Phase 1 architecture — SvelteKit (Svelte 5) on Bun, Better Auth, SurrealDB 3.1, Biome, a single Dokploy container on Hetzner, and plain youtube-nocookie embeds.
 ---
 
 :::tip[Status: Drafted — Phase 1, revised for Round 2]
@@ -12,7 +12,7 @@ Revised by the Round 2 decisions approved on 2026-12-25. The backend is SvelteKi
 ```mermaid
 flowchart LR
   Visitor[Visitor or learner 18+] --> CF[Cloudflare proxy - rate limits]
-  CF --> App[SvelteKit 5 on Bun - adapter-bun]
+  CF --> App[SvelteKit (Svelte 5) on Bun - adapter-bun]
   App --> Hooks[hooks.server.ts - session, RBAC, CSRF, owner scoping]
   Hooks --> Graph[src/lib/server/graph]
   Graph --> DB[(SurrealDB 3.1 - sole canonical store)]
@@ -33,7 +33,7 @@ flowchart LR
 
 | Layer | Choice | Why |
 | --- | --- | --- |
-| Application | SvelteKit 5 on Bun, with `@sveltejs/adapter-bun` | One TypeScript codebase for pages and server logic; no separate backend framework |
+| Application | SvelteKit (Svelte 5) on Bun, with `@sveltejs/adapter-bun` | One TypeScript codebase for pages and server logic; no separate backend framework |
 | Database | SurrealDB 3.1 | Native graph relations for `requires` edges, plus document storage for notes and progress; sole canonical store |
 | Auth | Better Auth with `@surrealdb/better-auth` over WebSocket | Optional login; cloud accounts limited to 18+ in Phase 1 |
 | Steward editing | Role-gated `/admin` Steward UI | Create and edit `concept`, `resource`, and `requires` edges directly in SurrealDB, manually or with AI assistance |
@@ -52,8 +52,9 @@ flowchart LR
 
 - **Better Auth users are not SurrealDB record users.** `hooks.server.ts` therefore enforces the session check, role-based access (`admin`, `curator`, learner), CSRF origin checks, and owner scoping (`WHERE user = $userId`) centrally, for every request. Individual routes do not implement their own checks.
 - `labels` and `descriptions` are declared `TYPE object FLEXIBLE`, so keys such as `labels.ml` work in SurrealDB 3.0+ (Section 5.2.1).
-- The server uses a **singleton or pooled SurrealDB WebSocket client** with reconnect handling and timeouts.
-- `requires` edge writes run in a SurrealDB transaction with application-layer cycle and self-edge rejection (Section 5.3).
+- The server uses **singleton or pooled SurrealDB WebSocket clients** with reconnect handling and timeouts. There are two: a **read-only public client** for published SSR reads, whose credentials cannot read private learner data or write, and an **authenticated read/write client** used only after session and role checks. This separation means a route bug cannot leak private learner notes.
+- **Admin MFA:** accounts with the `admin` or `curator` role must use Better Auth multi-factor authentication, with a TOTP app or a passkey.
+- `requires` edge writes run in a SurrealDB transaction with application-layer cycle and self-edge rejection, serialized through a shared `graph_guard:requires` record so concurrent writes cannot persist a cycle (Section 5.3).
 
 ## 12.4 Security, Privacy & Compliance (Phase 1)
 

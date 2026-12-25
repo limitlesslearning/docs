@@ -64,20 +64,20 @@ Frontend: Built in SvelteKit with Cytoscape.js (or D3.js fallback) for the inter
 
 ### Main dashboard layout (responsive, mobile-first, dark/light mode)
 
-- **Left sidebar:** Domain list + quick-search bar (vector-powered semantic search).
+- **Left sidebar:** Domain list + quick-search bar. Vector-powered semantic search is **Phase 2+**.
 - **Center:** Interactive graph canvas
   - Nodes: Color-coded by domain, sized by difficulty, filled % by learner progress.
   - Edges: Thickness represents strength; hover shows reason and required level.
   - Zoom/pan with smooth physics; “Focus Mode” collapses unrelated branches.
   - Click node → right panel opens full learning view.
-- **Top bar:** Streak counter, daily AI recommendation pill, notification bell (review requests, graph updates).
-- **Bottom bar (mobile):** Progress heatmap calendar + “What’s Next” button.
+- **Top bar (Phase 2+):** Streak counter, daily AI recommendation pill, notification bell (review requests, graph updates).
+- **Bottom bar (mobile):** Progress heatmap calendar (**Phase 2+**) + “What’s Next” button.
 
 ### Accessibility & performance specs
 
 - Full keyboard navigation and screen-reader support (ARIA labels on every node/edge).
 - Graph rendering capped at 500 visible nodes initially; lazy loading for larger views.
-- SvelteKit SSR for instant first paint; real-time updates via SurrealDB live queries + WebSockets.
+- SvelteKit SSR for instant first paint. Real-time updates via SurrealDB live queries + WebSockets are **Phase 2+**.
 
 ## 7.3 Learning Modes
 
@@ -139,6 +139,6 @@ Phase 1 has no 1:1 mentorship and no platform coins. Later-phase incentive ideas
 - One-tap “Save for Later” across any content item.
 - Voice-command support for navigation (future Web Speech API).
 - Progress export as beautiful PDF or JSON-LD at any time.
-- Dark-mode default with Kerala-inspired color accents for cultural warmth.
+- Dark-mode default with the Klados brand colours ([brand guide](/brand/)): Ink `#1F2A44`, with the optional accent `#3B7BE0`.
 
 The entire learning experience is intentionally joyful, respectful, and empowering — treating every user as a capable human (Section 2.4.4) while never hiding the rigorous competency standards that make credentials meaningful.

@@ -12,7 +12,7 @@ Concise Phase 1 draft, written with the Round 2 decisions approved on 2026-12-25
 The Phase 1 schema is defined in [Section 5](/handbook/knowledge-graph/) and [Section 6](/handbook/content-system/). Summary:
 
 - `concept`: `labels` and `descriptions` (`TYPE object FLEXIBLE`, BCP-47 keys including `ml`), `domain`, `stage`, `tier` (1..30), `audience_rating`, `publication`, lifecycle `status`, `superseded_by`, `deleted_at`.
-- `resource` and `content_link`: the single resource model. YouTube resources store only `video_id`, Klados-authored title and notes, and `link_status`.
+- `resource`: the single resource table. `content_link` is only the relation that links a `concept` to a `resource`. YouTube resources store only `video_id`, Klados-authored title and notes, and `link_status`.
 - `requires` and other relation tables: `(A)-[requires]->(B)` means “A depends on B”; writes are checked for cycles and self-edges inside a transaction.
 - `progress` and `notes`: private to the owner, scoped by `WHERE user = $userId` in `hooks.server.ts`.
 - `node_revision` and `audit_log`: append-only.

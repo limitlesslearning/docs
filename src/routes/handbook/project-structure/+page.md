@@ -42,7 +42,7 @@ This layout describes the Phase 1 wedge. It does not create or change any reposi
 - `db/fixtures/` holds a **10-node synthetic fixture** in JSON. It contains invented sample concepts, resources, and edges, not live data, so open-source contributors and CI can boot the engine locally.
 - The initial live seed target is **30–50 nodes** in Computer Science and Mathematics.
 - Schema rules follow Section 5: BCP-47 `labels` and `descriptions` as `TYPE object FLEXIBLE`, `stage`, `tier` (1..30), `audience_rating`, lifecycle `status`, `superseded_by`, and `deleted_at`.
-- Resources use the single `resource` / `content_link` model. For YouTube, only `video_id` and Klados-authored title and notes are stored.
+- Resources use the single `resource` table, linked to concepts by the `content_link` relation. For YouTube, only `video_id` and Klados-authored title and notes are stored.
 
 ## 13.3 Contribution Flow & Audit
 

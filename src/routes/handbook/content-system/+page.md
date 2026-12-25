@@ -22,7 +22,7 @@ This approach solves two problems simultaneously:
 2. Candidates are checked for relevance to existing graph nodes.
 3. For YouTube, **only the `video_id`** is stored, together with a Klados-authored title and Klados notes. Never the video file, and never YouTube’s own title, thumbnail, or other metadata.
 4. The steward reviews each candidate against the Evidence-First Standard (see 6.3). Every AI-assisted proposal gets human review before publishing.
-5. Approved resources are linked to concept nodes through the `resource` / `content_link` model in SurrealDB, using the role-gated `/admin` Steward UI. Every change is recorded in the append-only `audit_log`.
+5. Approved resources are linked to concept nodes through the `resource` table in SurrealDB, linked to concepts by the `content_link` relation, using the role-gated `/admin` Steward UI. Every change is recorded in the append-only `audit_log`.
 
 Community review at scale belongs to Phase 2 (Community Curation); see 6.4.
 
@@ -58,12 +58,21 @@ Regional creators are explicitly prioritized to reduce cultural/linguistic bias 
 ### Dead-link monitoring
 
 - A periodic **status-only probe** requests `https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={id}` and **discards the JSON body**.
-- Only a status is stored: `active`, `embed_disabled`, or `unavailable`.
+- The probe keeps the URL form `https://www.youtube.com/watch?v={id}` and maps the HTTP status:
+
+| oEmbed HTTP status | Stored `link_status` |
+| --- | --- |
+| `200` | `active` |
+| `401` | `embed_disabled` |
+| `400`, `403`, `404` | `unavailable` |
+| `429`, `5xx` | No change; retry later, with a request timeout |
+
+- A curator can also mark a replaced resource `deprecated`. The stored values are therefore `active`, `embed_disabled`, `unavailable`, and `deprecated`.
 - When a video cannot play, the client shows a fallback with **“Watch on YouTube”** and **“Report broken video”**.
 
 ### Storage rule: one resource model
 
-Resources are stored only in the `resource` / `content_link` model. Concepts do not embed learning materials (Section 5.2).
+Resources are stored only in the `resource` table. `content_link` is only the relation table that links a `concept` to a `resource`. Concepts do not embed learning materials (Section 5.2).
 
 ```surrealql
 DEFINE TABLE resource SCHEMAFULL;
@@ -73,7 +82,8 @@ DEFINE FIELD external_url ON resource TYPE option<string>; // non-YouTube resour
 DEFINE FIELD klados_title ON resource TYPE string; // Klados-authored title
 DEFINE FIELD klados_notes ON resource TYPE string; // original Klados notes, never a scraped transcript
 DEFINE FIELD link_status ON resource TYPE string
-    ASSERT $value IN ['active', 'embed_disabled', 'unavailable'] DEFAULT 'active';
+    ASSERT $value IN ['active', 'embed_disabled', 'unavailable', 'deprecated'] DEFAULT 'active';
+DEFINE FIELD language ON resource TYPE option<string>; // BCP-47 tag recorded by the curator
 DEFINE FIELD license ON resource TYPE option<string>;
 
 DEFINE TABLE content_link SCHEMAFULL TYPE RELATION IN concept OUT resource;

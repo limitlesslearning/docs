@@ -56,4 +56,6 @@ By contributing, you agree that your contribution is licensed as follows:
 | SDKs | MIT |
 | Live SurrealDB graph, nodes, content, and dynamic data | Klados-stewarded; free to read for learners; not open-sourced as a Git dataset |
 
+The DCO sign-off covers contributions made through Git. Curators other than Renoy who edit the live graph through the `/admin` Steward UI agree to a brief perpetual licence grant for their SurrealDB edits, as described in [Section 17.1](https://limitlesslearning.github.io/docs/handbook/legal-ip/).
+
 The split is locked as decision 7 (Q9) in the [Decision log](https://limitlesslearning.github.io/docs/decisions/). Nobody from Klados will ask for your passwords, keys, or tokens, in an issue or anywhere else.
