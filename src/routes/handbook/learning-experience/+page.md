@@ -7,14 +7,25 @@ description: Learner journey, dashboard and graph UI, learning modes, personaliz
 Final Draft v1.0 — Ready for Review (from the Klados Handbook source, originally titled Platform Bible).
 :::
 
-## 7.1 Learner Journey (Onboarding → Mastery → Job)
+## 7.0 Phase 1 Learning Experience (Round 1 decisions, 2026-12-25)
+
+Phase 1 is deliberately small. Later subsections describe the longer-term experience; where they mention accounts, diagnostics, assessments, credentials, coins, or AI recommendations, those are later-phase ideas unless stated otherwise.
+
+- **Public reading, no login required.** Every node and all content are readable logged out. There is zero content locking.
+- **Browser-local progress and notes.** Logged-out visitors keep progress and notes in `localStorage` and can export them as JSON at any time.
+- **Optional login, 18+ in Phase 1.** Cloud login syncs **strictly private** Markdown notes and progress. Limits: ≤50 KB per note, ≤500 notes per user, zero file uploads, protected by Turnstile and rate limits. Cloud accounts are limited to adults (18+) until verifiable parental consent is built in Phase 2+ (Section 17).
+- **Tag the content, not the child.** Nodes carry a Curriculum Stage (`Primary | Secondary | Undergrad | Advanced`) and an `audience_rating` (`universal` or `mature_topic`). Phase 1 stores no age or date of birth. Anonymous visitors choose a stage filter, stored in `localStorage`.
+- **Deterministic next steps.** Suggested next steps come only from graph prerequisites and the visitor’s chosen stage. There is no behavioural profiling (India DPDP Act §9(3), US COPPA).
+- **No user-triggered LLM calls**, no serious exams or tests, no coins, and no 1:1 mentorship in Phase 1.
+
 
 The entire user experience is built around one continuous, frictionless journey that replaces the fragmented “enroll → attend → graduate → job hunt” model of traditional education.
 
 ### Phase A – Onboarding (first 5 minutes)
 
-- New user creates account via Security Circles (Section 10) or email + optional Pi-inspired palm verification.
-- Quick diagnostic assessment (AI-generated, 10–15 adaptive questions) maps the learner’s current mastery level across all domains without requiring any prior profile.
+- Phase 1: the visitor starts reading immediately, without an account. They may optionally choose a Curriculum Stage filter.
+- Later phases may add optional accounts and diagnostics; identity checks are discussed in the [Verification RFC](/handbook/rfcs/verification/). Phase 1 uses no biometric verification.
+- A later-phase diagnostic could map a learner’s current mastery across domains without requiring any prior profile.
 - Personalized “Starting Graph” is displayed — a zoomed-in view of the knowledge graph showing only reachable nodes based on the diagnostic.
 - No age, gender, or background questions are asked (Section 2.4.4). The system only cares about demonstrated knowledge.
 
@@ -22,13 +33,14 @@ The entire user experience is built around one continuous, frictionless journey 
 
 - Learner opens the interactive graph or AI-recommended path.
 - Chooses a concept → sees linked content (YouTube embeds + alternatives from Section 6).
-- Completes lessons → practice → project → assessment (all tracked in real time).
-- 90% mastery threshold unlocks the next layer of nodes.
-- Progress is saved instantly in SurrealDB; real-time updates appear on the dashboard.
+- Reads linked content, practises, and marks progress. Nothing is locked: every node stays readable regardless of progress.
+- Progress is saved in the browser (`localStorage`) when logged out, or synced privately to the account when logged in.
 
-### Phase C – Mastery & Credentialing
+### Phase C – Mastery & Credentialing (Phase 2+)
 
-- Upon level completion, the learner receives an immediate verifiable credential (JSON-LD + blockchain snapshot).
+Assessment and credentials are not part of Phase 1; see the [RFCs](/handbook/rfcs/).
+
+- In a later phase, upon level completion, the learner could receive a verifiable credential (W3C Verifiable Credentials 2.0 / Open Badges 3.0).
 - Public profile updates automatically (Section 9).
 - AI suggests next interdisciplinary steps (e.g., “You just finished Math Level 12 — Physics Level 8 and Programming Level 10 are now unlocked and recommended”).
 
@@ -67,15 +79,15 @@ Frontend: Built in SvelteKit with Cytoscape.js (or D3.js fallback) for the inter
 
 ## 7.3 Learning Modes
 
-Three interchangeable modes let learners choose their style while the backend enforces the same competency rules.
+Three interchangeable modes let learners choose how to navigate while the same prerequisite guidance applies. No mode locks content.
 
 ### 7.3.1 Linear Mode
 
-Step-by-step guided path (default for beginners). AI presents content → practice → project → assessment in strict sequence.
+Step-by-step guided path (default for beginners), following the graph’s recommended prerequisite order.
 
 ### 7.3.2 Exploratory Mode
 
-Free graph browsing. Learner can jump to any unlocked node. System shows warning + prerequisite list if they attempt an advanced concept too early, but never blocks curiosity.
+Free graph browsing. Learner can open any node. The system shows the recommended prerequisite list if they open an advanced concept early, and never blocks curiosity.
 
 ### 7.3.3 Project-Driven Mode
 
@@ -83,12 +95,14 @@ Reverse learning: Start with a real-world project template (e.g., “Build a sim
 
 All modes feed the same mastery data into the graph.
 
-## 7.4 Personalization Engine (AI Path Optimizer)
+## 7.4 Next Steps & Personalization
 
-Powered by SurrealDB vector search + Ollama (or free-tier model):
+In Phase 1, next steps are deterministic: the graph’s recommended prerequisites plus the Curriculum Stage the visitor chose. There are no user-triggered LLM calls and no behavioural profiling.
+
+The later-phase AI Path Optimizer described below is not part of Phase 1:
 
 - **Daily Recommendation:** “Based on your Math Level 12 and interest in AI, here is the optimal 7-day path to Machine Learning Level 1.”
-- **Learning-Style Adaptation:** Uses tags from content items (Section 6.7) and past engagement data to prefer video, text, or interactive formats.
+- **Format Choice:** Learners can pick a presentation format (animation, lecture, code-along, text) themselves. Klados does not infer or assign “learning styles”, which are not supported by evidence, and does not profile engagement.
 - **Pacing Engine:** Spaced-repetition scheduling for practice exercises; adaptive difficulty for AI exams.
 - **Motivation Layer:** Gentle nudges (“You’re 3 concepts away from unlocking Robotics Engineer job profile”), streak preservation, and optional community challenges.
 - **Guardrails:** Never suggests paths that violate ideology/neutrality rules or prerequisite integrity.
@@ -99,7 +113,7 @@ All recommendations are explainable — learner can click “Why this path?” t
 
 Phase 2 feature (desktop client using Tauri + SvelteKit):
 
-- Full offline cache of enrolled concepts (videos download as progressive web app bundles + transcripts + diagrams).
+- Offline cache of Klados-owned CC BY-SA text, notes, and the learner’s progress only. YouTube videos are played only as `youtube-nocookie.com` embeds while online and are never downloaded or cached.
 - Local assessment engine runs a subset of AI-generated questions (pre-cached).
 - Progress syncs automatically when back online (conflict-free via SurrealDB timestamps).
 - System tray notifications for review requests or graph updates.
@@ -113,9 +127,8 @@ This ensures learners in low-bandwidth or remote areas (Section 3.1.4) never los
 - **Collaborative Projects:** Multi-user project rooms where learners can co-edit code, documents, or simulations in real time (Tauri + Yjs CRDT for offline sync).
 - **Peer Help System:** “Request Review” or “Ask for Explanation” buttons — matched to reviewers who have already mastered the concept.
 - **Study Groups:** AI-suggested or manual groups based on current levels and time zones.
-- **Mentorship Matching:** Advanced learners (Reviewer Rank Silver+) can offer 1:1 guidance sessions (optional future coin reward).
 
-All community actions earn platform coins (Section 11) and contribute to reputation — reinforcing the autonomous ecosystem (Section 2.3.5).
+Phase 1 has no 1:1 mentorship and no platform coins. Later-phase incentive ideas are collected in the [Incentive & Economy RFC](/handbook/rfcs/incentive-economy/).
 
 ### Minute experience details
 

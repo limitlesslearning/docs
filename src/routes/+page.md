@@ -33,28 +33,28 @@ features:
       type: iconify
       collection: material-symbols
       name: school-outline
-    link: /handbook/assessment/
+    link: /handbook/rfcs/assessment/
   - title: Verifiable credentials
-    description: JSON-LD credentials with blockchain snapshots replace pedigree with proof of what you can do.
+    description: JSON-LD verifiable credentials (Phase 2+) replace pedigree with proof of what you can do.
     icon:
       type: iconify
       collection: material-symbols
       name: verified-outline
-    link: /handbook/credentials/
+    link: /handbook/rfcs/credentials/
   - title: Linked to real jobs
     description: Company-defined Job Profiles match verified mastery levels to hiring needs — skills-first, not résumé-first.
     icon:
       type: iconify
       collection: material-symbols
       name: work-outline
-    link: /handbook/credentials/
+    link: /handbook/rfcs/credentials/
   - title: Open & community-governed
     description: Open-source infrastructure, auditable history, and community review so the platform can evolve without stagnation.
     icon:
       type: iconify
       collection: material-symbols
       name: groups-outline
-    link: /handbook/verification/
+    link: /handbook/rfcs/verification/
 ---
 
 ## Vision

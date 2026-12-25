@@ -17,7 +17,7 @@ This single architectural change solves all eight structural failures identified
 
 - Age and background no longer matter (Section 3.1.1).
 - Silos disappear because dependencies are mapped explicitly (3.1.2).
-- Knowledge gaps are prevented by enforced prerequisites (3.1.3).
+- Knowledge gaps are surfaced by explicit prerequisite guidance, while every node stays readable (3.1.3).
 - Geographic and economic barriers are removed — everything starts free (3.1.4).
 - Assessment becomes personalized and anti-cheating by design (3.1.5).
 - The graph updates daily, keeping pace with the real world (3.1.6).
@@ -56,9 +56,9 @@ By starting with millions of existing high-quality videos and public resources (
 
 AI handles scale (content mapping, question generation, initial quality scoring, bias detection). Verified community reviewers (ranked by demonstrated mastery) make final decisions. This hybrid approach delivers accuracy at global scale while keeping humans in the ethical and quality loop — solving cheating (3.1.5) and slow adaptation (3.1.6) better than any pure-AI or pure-human system.
 
-### 4.3.3 Security Circles + Immutable Blockchain Snapshots
+### 4.3.3 Integrity Without Learner Surveillance (Phase 2+)
 
-Pi-inspired proof-of-personhood prevents bots and duplicates. All progress and credentials are periodically hashed to a public blockchain (or Ceramic/Polygon). Tamper-proof history makes credentials trustworthy from the very first user — something no centralized platform can guarantee.
+Identity, anti-abuse, and credential integrity are later-phase topics. They are specified as proposals in the [RFCs](/handbook/rfcs/), not in Phase 1. Anti-abuse trust signals stay strictly internal, and credentials use W3C Verifiable Credentials 2.0 / Open Badges 3.0 status lists rather than a blockchain as the source of truth. Phase 1 needs none of this: reading is public, and login is optional.
 
 ### 4.3.4 Native Job & Course Profiles + Future Practical Partnerships
 
@@ -71,10 +71,20 @@ Every part of the system — graph, policies, tech stack, roles, permissions —
 ## 4.4 Proof-of-Concept Logic: Why It Scales, Stays Free, and Defeats Gaming
 
 - **Scalability:** SurrealDB’s native graph + Bun/ElysiaJS backend + AI automation means millions of nodes and users are feasible on modest infrastructure. Content discovery runs nightly; assessments are generated uniquely per learner.
-- **Free for Learners Forever:** Revenue is 100% decoupled from learners (companies pay for talent access, partners pay for lab slots, optional digital goods). OSS perks and community contributions keep costs near zero.
-- **Defeats Gaming:** Security Circles + reviewer ranking + AI collusion detection + immutable snapshots make fake progress or review fraud extremely difficult and detectable.
-- **Adoption Flywheel:** Start narrow (CS + Math MVP with peers), prove job outcomes, then expand. Real success stories (“I got hired because of Level 15”) spread faster than any marketing.
+- **Free for Learners Forever:** Revenue is 100% decoupled from learners. Phase 1–2 are founder-funded; Phase 3+ revenue comes only from non-learner sources such as companies, partners, and grants (Section 2.4.1). There are no learner-facing paid goods. Open-source tooling and community contributions keep costs near zero.
+- **Defeats Gaming (Phase 2+):** Later-phase integrity proposals are collected in the [RFCs](/handbook/rfcs/). Phase 1 has no exams, coins, or credentials, so there is nothing of value to game.
+- **Adoption Flywheel:** Start narrow (CS + Math, curated in Founding Steward Mode), grow a contributor community, then add verified mastery. Real success stories spread faster than any marketing.
 - **Long-term Resilience:** Because the platform is open-source and community-governed, it cannot be killed by a single company or government. It evolves autonomously — exactly the opposite of the stagnation risk in Section 3.
+
+## 4.5 Phase 1 MVP: Founding Steward Mode
+
+Round 1 decisions (2026-12-25) lock an ultra-lean Phase 1. The full specification and graduation triggers are in [Section 14](/handbook/roadmap-phases/).
+
+- **Founding Steward Mode.** An admin (the founding steward) creates nodes, adds content, and connects nodes, both with AI assistance and manually. Every graph change is written to a **public audit log**. A transparent curator rubric lets contributors earn trust — for example, 3 merged content pull requests make a contributor a trusted curator.
+- **Zero content locking, optional login.** Every node and all content are publicly readable without logging in. Logged-out visitors keep progress and notes in the browser (`localStorage`) and can export them as JSON. An optional cloud login (18+ in Phase 1) syncs **strictly private** Markdown notes and progress, hard-capped at 50 KB per note and 500 notes per user, with zero file uploads and protected by Turnstile plus rate limits.
+- **No user-triggered AI.** Phase 1 makes zero user-triggered LLM calls. Admin AI curation runs within a hard $20–30/month spend cap on existing Hetzner/Dokploy infrastructure.
+- **Deferred.** Serious exams or tests, platform coins, credentials, and the incentive economy are not part of Phase 1. They are proposals in the [RFCs — Phase 2+ / Not in Phase 1](/handbook/rfcs/).
+- **Graduation.** Phase 1 moves to Phase 2 (Community Curation) at ≥100 published nodes, ≥200 active logged-in learners, and ≥10 vetted contributors. Phase 2 moves to Phase 3 (Verified Mastery & Credentials) at ≥1,000 MAU, ≥30% weekly return, and ≥3–5 pilot employers requesting verified proof.
 
 This is not theory. Every technical and economic choice has been reverse-engineered from the problems in Section 3 and the principles in Section 2. The combination is unique, feasible with 2026 technology, and deliberately designed to grow into the universal education layer described in the vision.
 

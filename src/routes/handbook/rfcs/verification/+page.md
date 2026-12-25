@@ -3,6 +3,10 @@ title: 10. User Verification & Platform Integrity
 description: Security Circles, reputation ranking, immutable history, and bot/duplicate prevention.
 ---
 
+:::warning[RFC — Phase 2+ / Not in Phase 1]
+This chapter is a proposal for Phase 2 or later. It is **not** part of the Phase 1 MVP, which has no serious exams or tests, no coins, and no credentials. See [Section 14](/handbook/roadmap-phases/) and the [RFC index](/handbook/rfcs/).
+:::
+
 :::tip[Status: Drafted]
 Final Draft v1.0 — Ready for Review (from the Klados Handbook source, originally titled Platform Bible).
 :::
@@ -16,12 +20,12 @@ To ensure every account represents a real human being and to prevent bots, dupli
 - New users must be vouched for by 3–5 existing trusted users who already have a completed Security Circle.
 - Each voucher must have a minimum Reviewer Rank (Section 10.2) and no recent integrity flags.
 - Vouchers are visible only to moderators (anonymized for privacy).
-- A user’s “Circle Strength” score (0–100) increases as more trusted members vouch for them and as they contribute positively over time.
-- Optional palm-print or government-ID KYC (via future open APIs) can be added for advanced verification but is never required for core learning or credentialing.
+- A user’s “Circle Strength” signal (0–100) increases as more trusted members vouch for them and as they contribute positively over time. It is an **internal anti-abuse signal**.
+- Biometric verification, including palm prints, is not used.
 
 ### Enforcement rules (backend, ElysiaJS + SurrealDB)
 
-- No actions (submitting projects, reviewing, earning coins) are allowed until the circle is complete.
+- Later-phase actions such as submitting projects for review are limited until the circle is complete. Phase 1 has no coins.
 - Circles are periodically re-validated: if any member is removed for fraud, the entire circle is flagged for review.
 
 This creates a growing web of human trust that scales organically while staying resistant to large-scale bot attacks.
@@ -43,9 +47,11 @@ Reputation is the platform’s internal currency of trust and is earned exclusiv
 
 ### Engine mechanics (`reputation_record`)
 
+Anti-abuse trust signals are **strictly internal**. Klados does not publish a learner trust score. Any reviewer standing shown publicly describes review contribution, not an anti-abuse score.
+
 - Points awarded daily for: accurate reviews (matched to consensus), helpful forum answers, project submissions that receive high peer scores, and graph-edge improvement suggestions.
 - Points deducted for: repeated mismatches with AI/human consensus, collusion patterns (Section 8.5), or reported abuse.
-- Transparent audit trail: every point change is linked to a specific action and visible on the user’s profile (with privacy controls).
+- Audit trail: every point change is linked to a specific action. Anti-abuse signals are visible only to the learner and to moderators, never as a public trust score.
 - Reviewers must maintain their rank to continue reviewing higher-level content.
 
 This ranking system ensures that the people who shape content quality and assessments (Section 6 & 8) are the most competent and trusted members of the community, reinforcing the autonomous, self-improving ecosystem (Section 2.3.5).
@@ -57,14 +63,14 @@ All learner progress, assessments, reviews, and credentials are designed to be c
 ### Implementation
 
 1. Every critical record (`progress_record`, `assessment_attempt`, review, credential) receives a SHA-256 hash at creation.
-2. Hashes are batched and published to the blockchain snapshot layer (Polygon/Ceramic – see Section 9.1) at least once every 24 hours.
-3. SurrealDB stores the full readable record for speed and search; the blockchain hash serves as the single source of truth for verification.
+2. Issued credentials publish their status through W3C VC 2.0 / Open Badges 3.0 Bitstring Status Lists (Active | Suspended | Revoked) — see the [Credentials RFC](/handbook/rfcs/credentials/).
+3. SurrealDB stores the full readable record; the signed credential and its status list entry are the source of truth for verification. Polygon and Ceramic are not used as a source of truth.
 4. Any attempt to alter a record (even by administrators) creates a new version with an explicit “edited” flag and a link to the original hash — the original remains provably unchanged.
 
 ### Learner protection
 
 - Learners can request a full history export with all hashes at any time.
-- Third-party verifiers (employers, universities) can instantly confirm integrity by checking the blockchain hash without needing platform login.
+- Third-party verifiers (employers, universities) can instantly confirm a credential by checking its signature and Bitstring Status List entry.
 
 This layer makes it literally impossible to change scores, erase history, or fake credentials — fulfilling the exact requirement stated in the original project vision.
 
@@ -72,7 +78,7 @@ This layer makes it literally impossible to change scores, erase history, or fak
 
 Beyond Security Circles, the platform runs multiple automated and community-driven defenses:
 
-- **Device & Behaviour Fingerprinting:** Privacy-preserving signals (browser + Tauri client hash, typing cadence, mouse patterns) are used only for anomaly detection, never stored personally.
+- **Rate and abuse limits:** Rate limiting and Turnstile-style challenges deter automated sign-ups. Mouse and keystroke patterns are not used.
 - **IP & Network Analysis:** Rate limiting + geographic clustering flags suspicious mass-account creation.
 - **AI Bot Detection:** New accounts are given a lightweight diagnostic quiz that is difficult for current LLMs/bots to game consistently.
 - **Community Reporting:** Any user can flag suspicious behaviour; flags trigger automatic circle re-validation and moderator review.
@@ -83,9 +89,9 @@ These rules ensure the platform remains a community of real humans, preserving t
 ## 10.5 Minute Features & Technical Safeguards
 
 - Reputation Badge on every profile and review comment (e.g., “Reviewed by Silver-Ranked Expert – Mathematics”).
-- Trust Score Tooltip on Security Circle members (visible only to moderators).
+- Internal trust-signal view for Security Circle members (visible only to moderators, never public).
 - Integrity Dashboard for moderators showing platform-wide anomaly heatmaps.
-- Self-Audit Tool for learners: one-click “Verify My Entire History” that recomputes all hashes against the blockchain.
+- Self-Audit Tool for learners: one-click “Verify My Credentials” that checks each credential against its status list.
 - Emergency Freeze capability (community-governed): in case of a critical vulnerability, the platform can temporarily lock new circles while fixes are deployed — never affecting existing learners’ progress.
 
 All verification logic is open-source and auditable in the main GitHub repo (Section 13).
