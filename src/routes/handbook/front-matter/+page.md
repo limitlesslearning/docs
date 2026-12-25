@@ -1,34 +1,53 @@
 ---
 title: 1. Front Matter
-description: Title page, executive summary, authors, license, and how to use this Handbook.
+description: Title page, executive summary, contributors, licence boundary, and how to use this Handbook.
 ---
 
-:::warning[Status: needs drafting]
-This section is listed in the Klados Handbook table of contents (the source document was titled Platform Bible) but was not present in the source notebook transcription. Scope and open questions below are inferred from the TOC only.
+:::tip[Status: Drafted — Phase 1]
+Concise Phase 1 draft, written with the Round 2 decisions approved on 2026-12-25.
 :::
 
-## Intended scope
+## 1.1 Title & Version History
 
-From the Platform Bible v1.0 table of contents:
+**Klados Handbook** — the public documentation for Klados, a free-for-learners knowledge graph.
 
-- **1.1** Title Page & Version History
-- **1.2** Executive Summary (one-page overview)
-- **1.3** Authors & Contributors
-- **1.4** License & Open-Source Philosophy
-- **1.5** How to Use This Bible
+| Date | Change |
+| --- | --- |
+| 2026-11-26 | Documentation site created |
+| 2026-11-27 | Project renamed from Limitless Learning to Klados |
+| 2026-11-28 | Licence split locked (decision 7, Q9) |
+| 2026-12-25 | Round 1 decisions: Phase 1 MVP specification; later-phase chapters moved to RFCs |
+| 2026-12-25 | Round 2 decisions: SurrealDB as sole canonical store, SvelteKit-only backend, Phase 1 progress, plain YouTube embeds, security and legal hardening |
 
-## Open questions
+## 1.2 Executive Summary
 
-:::caution[Open questions — not settled decisions]
-These are questions to resolve while drafting, not answers:
+Klados organizes knowledge as a graph of concepts connected by prerequisite relationships. In Phase 1, a founding steward curates a small Computer Science and Mathematics graph in SurrealDB. Anyone can read it without an account. Logged-in learners aged 18+ can save private progress and notes. Assessment, credentials, incentives, and governance are later-phase proposals in the [RFCs](/handbook/rfcs/).
 
-1. What is the canonical versioning scheme for Handbook revisions (semver vs dated snapshots)?
-2. Who are listed as initial authors/contributors, and how are future contributors attributed?
-3. Section 1.4 should follow decision 7 (Q9): platform server AGPL-3.0, SDKs MIT, content CC BY-SA 4.0, documentation site code MIT. (The remaining open point is only how to present that split clearly to newcomers.)
-4. What “how to use this Handbook” guidance should newcomers see first — reading order, contribution path, or both?
-:::
+## 1.3 Authors & Contributors
+
+The Handbook is maintained in the public repository [`limitlesslearning/docs`](https://github.com/limitlesslearning/docs). Contributors are credited through the repository’s Git history. No personal details about contributors are published here.
+
+## 1.4 Licence Boundary
+
+| What | Licence / status |
+| --- | --- |
+| Platform engine (`limitlesslearning/platform`) | AGPL-3.0 |
+| SDKs | MIT |
+| Handbook (`limitlesslearning/docs`) | CC BY-SA 4.0 |
+| Documentation site code | MIT |
+| Live SurrealDB graph, nodes, content, and dynamic data | Klados-stewarded; free to read for learners; not open-sourced as a Git dataset |
+
+See [Section 17](/handbook/legal-ip/) and the [decision log](/decisions/).
+
+## 1.5 How to Use This Handbook
+
+1. Start with [Vision, Mission & Principles](/handbook/vision-mission-principles/) and [Our Solution](/handbook/solution/).
+2. Read the Phase 1 specification in [Section 14](/handbook/roadmap-phases/), then the [Knowledge Graph](/handbook/knowledge-graph/), [Content System](/handbook/content-system/), and [Technology Stack](/handbook/technology-stack/).
+3. Treat chapters under [RFCs — Phase 2+ / Not in Phase 1](/handbook/rfcs/) as proposals, not Phase 1 scope.
+4. Check [Status](/status/) for draft status and [Decisions](/decisions/) for locked decisions.
+5. To contribute, follow [CONTRIBUTING.md](https://github.com/limitlesslearning/docs/blob/main/CONTRIBUTING.md).
 
 ## Related
 
-- [Decision log](/decisions/) — locked docs-site decisions
+- [Decision log](/decisions/)
 - [Status dashboard](/status/)

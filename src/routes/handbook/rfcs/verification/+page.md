@@ -1,6 +1,6 @@
 ---
 title: 10. User Verification & Platform Integrity
-description: Security Circles, reputation ranking, immutable history, and bot/duplicate prevention.
+description: Account integrity proposals, reputation ranking, audit history, erasure, and bot/duplicate prevention.
 ---
 
 :::warning[RFC — Phase 2+ / Not in Phase 1]
@@ -8,25 +8,25 @@ This chapter is a proposal for Phase 2 or later. It is **not** part of the Phase
 :::
 
 :::tip[Status: Drafted]
-Final Draft v1.0 — Ready for Review (from the Klados Handbook source, originally titled Platform Bible).
+Final Draft v1.0 — Ready for Review.
 :::
 
-## 10.1 Security Circles (Pi-Inspired but Fully Independent)
+## 10.1 Account Integrity Proposals (Phase 2+)
 
-To ensure every account represents a real human being and to prevent bots, duplicates, or sock-puppet accounts at global scale, Klados uses a Security Circle system directly inspired by Pi Network’s proven proof-of-personhood model — but built as a lightweight, open-source, non-crypto layer that does not require any token or mining.
+To limit bots, duplicates, and sock-puppet accounts, later phases may add integrity checks for accounts that take part in review or credentialing. An earlier draft required every new user to be vouched for by 3–5 trusted users who already held a minimum reviewer rank. That rule deadlocks at the start, because early users have nobody eligible to vouch for them, so it is dropped.
 
-### How Security Circles work
+### Proposed approach
 
-- New users must be vouched for by 3–5 existing trusted users who already have a completed Security Circle.
-- Each voucher must have a minimum Reviewer Rank (Section 10.2) and no recent integrity flags.
+- Phase 1 and early later phases rely on the neutral 18+ age screen, Turnstile, and edge rate limits (Sections 12 and 17).
+- Any vouching proposal must define how the first trusted users are established, so it cannot deadlock.
 - Vouchers are visible only to moderators (anonymized for privacy).
-- A user’s “Circle Strength” signal (0–100) increases as more trusted members vouch for them and as they contribute positively over time. It is an **internal anti-abuse signal**.
+- Any integrity signal is an **internal anti-abuse signal** and is never shown publicly.
 - Biometric verification, including palm prints, is not used.
 
-### Enforcement rules (backend, ElysiaJS + SurrealDB)
+### Enforcement rules (SvelteKit server hooks + SurrealDB)
 
-- Later-phase actions such as submitting projects for review are limited until the circle is complete. Phase 1 has no coins.
-- Circles are periodically re-validated: if any member is removed for fraud, the entire circle is flagged for review.
+- Later-phase actions such as submitting projects for review may require additional integrity checks. Phase 1 has no coins.
+- Integrity flags are reviewed by moderators.
 
 This creates a growing web of human trust that scales organically while staying resistant to large-scale bot attacks.
 
@@ -56,9 +56,9 @@ Anti-abuse trust signals are **strictly internal**. Klados does not publish a le
 
 This ranking system ensures that the people who shape content quality and assessments (Section 6 & 8) are the most competent and trusted members of the community, reinforcing the autonomous, self-improving ecosystem (Section 2.3.5).
 
-## 10.3 Immutable History & Anti-Tampering
+## 10.3 Tamper-Evident History & Erasure
 
-All learner progress, assessments, reviews, and credentials are designed to be cryptographically immutable once issued.
+Assessments, reviews, and credentials are designed to be tamper-evident once issued. Tamper evidence does not override privacy rights: learners can still have their personal data erased (Section 17.6).
 
 ### Implementation
 
@@ -72,11 +72,11 @@ All learner progress, assessments, reviews, and credentials are designed to be c
 - Learners can request a full history export with all hashes at any time.
 - Third-party verifiers (employers, universities) can instantly confirm a credential by checking its signature and Bitstring Status List entry.
 
-This layer makes it literally impossible to change scores, erase history, or fake credentials — fulfilling the exact requirement stated in the original project vision.
+This layer makes undisclosed changes to scores and credentials detectable. It does not prevent erasure of personal data: account deletion removes the learner’s personal data, and curator identifiers in audit records are pseudonymized (Section 17.6).
 
 ## 10.4 Bot & Duplicate Prevention Rules
 
-Beyond Security Circles, the platform runs multiple automated and community-driven defenses:
+The platform also runs multiple automated and community-driven defenses:
 
 - **Rate and abuse limits:** Rate limiting and Turnstile-style challenges deter automated sign-ups. Mouse and keystroke patterns are not used.
 - **IP & Network Analysis:** Rate limiting + geographic clustering flags suspicious mass-account creation.
@@ -89,7 +89,7 @@ These rules ensure the platform remains a community of real humans, preserving t
 ## 10.5 Minute Features & Technical Safeguards
 
 - Reputation Badge on every profile and review comment (e.g., “Reviewed by Silver-Ranked Expert – Mathematics”).
-- Internal trust-signal view for Security Circle members (visible only to moderators, never public).
+- Internal trust-signal view (visible only to moderators, never public).
 - Integrity Dashboard for moderators showing platform-wide anomaly heatmaps.
 - Self-Audit Tool for learners: one-click “Verify My Credentials” that checks each credential against its status list.
 - Emergency Freeze capability (community-governed): in case of a critical vulnerability, the platform can temporarily lock new circles while fixes are deployed — never affecting existing learners’ progress.

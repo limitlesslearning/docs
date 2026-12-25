@@ -4,7 +4,7 @@ description: Vision, mission, five core principles, ideological foundations, and
 ---
 
 :::tip[Status: Drafted]
-Final Draft v1.0 — Ready for Review (from the Klados Handbook source, originally titled Platform Bible).
+Final Draft v1.0 — Ready for Review.
 :::
 
 ## 2.1 Vision Statement
@@ -19,7 +19,7 @@ By 2035, Klados will function as the universal education layer for humanity — 
 
 ## 2.2 Mission Statement
 
-To build and maintain the world’s first completely free-for-learners, open-source, competency-based, globally scalable education infrastructure that:
+To build and maintain the world’s first completely free-for-learners, open-source (platform engine), competency-based, globally scalable education infrastructure that:
 
 1. Removes every structural barrier to learning,
 2. Guarantees progression based solely on demonstrated mastery,
@@ -49,7 +49,7 @@ Every level and credential is designed to be immediately usable by employers, un
 
 ### 2.3.5 Open, Verifiable, Autonomous & Community-Governed
 
-Everything — the graph, assessments, credentials, policies, technology, user roles, and permissions — is open-source, auditable, tamper-proof, and subject to continuous community-driven review and update. The platform is designed as a self-evolving autonomous ecosystem so it never stagnates or repeats the failures of today’s rigid education systems. The community (learners, reviewers, creators, partners) owns and constantly improves it.
+The platform technology, policies, user roles, and permissions are open-source. The live graph and its content are Klados-stewarded and free to read for learners, but are not published as an open-source dataset (Section 17.1). Assessments and credentials, when designed in later phases, are auditable, tamper-proof, and subject to continuous community-driven review and update. The platform is designed as a self-evolving autonomous ecosystem so it never stagnates or repeats the failures of today’s rigid education systems. The community (learners, reviewers, creators, partners) owns and constantly improves it.
 
 ## 2.4 Ideological Foundations
 
@@ -94,7 +94,7 @@ We treat every individual as a human being first. There is zero classification o
 
 - Every node carries a **Curriculum Stage** (`Primary | Secondary | Undergrad | Advanced`) and an **audience rating** (`universal` or `mature_topic`).
 - Klados does not profile learner behaviour. Suggested next steps come only from deterministic graph prerequisites and the curriculum stage the visitor chooses. There is no behavioural profiling, which keeps the design aligned with India DPDP Act §9(3) and US COPPA.
-- Phase 1 stores no age or date of birth. Anonymous visitors keep their chosen stage filter in browser `localStorage`.
+- Phase 1 stores no age or date of birth. Visitors can choose a stage filter for the current view.
 - Cloud accounts are limited to people aged **18+** in Phase 1, until verifiable parental consent (for example DigiLocker-based consent) is built in Phase 2+. See [Section 17](/handbook/legal-ip/).
 
 Where later phases measure contribution, they use demonstrated knowledge and competency, plus conduct such as integrity, helpfulness, and collaboration — never demographic data and never behavioural profiles.
@@ -109,7 +109,7 @@ By 2035 we aim to have achieved:
 
 - 100 million active learners worldwide
 - At least 5,000 verified job profiles actively used by companies (generating sustainable revenue)
-- Recognition of at least 50 “Course Profiles” by governments or universities
+- At least 50 Course Profiles published as unofficial curriculum mappings that institutions can consult
 - Hundreds of partnered universities and companies offering free practical-lab access to Klados learners
 - Measurable reduction in education-related inequality metrics in at least 10 countries
 - The knowledge graph containing 95%+ of undergraduate-level human knowledge with daily autonomous updates

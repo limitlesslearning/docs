@@ -4,7 +4,7 @@ description: Eight structural failures, root causes, why existing solutions fall
 ---
 
 :::tip[Status: Drafted]
-Final Draft v1.0 — Ready for Review (from the Klados Handbook source, originally titled Platform Bible).
+Final Draft v1.0 — Ready for Review.
 :::
 
 :::note[Source consistency note]

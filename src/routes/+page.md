@@ -1,6 +1,6 @@
 ---
-description: A free, open-source global knowledge graph with mastery-based progression and verifiable credentials linked to jobs.
-tagline: A free, open-source, and unlimited global knowledge graph that doesn't have any boundaries, replacing traditional degrees with verified mastery to directly connect every learner to real-world employment.
+description: A free-for-learners global knowledge graph with mastery-based progression and verifiable credentials linked to jobs.
+tagline: A free-for-learners, open-source, and unlimited global knowledge graph that doesn't have any boundaries, replacing traditional degrees with verified mastery to directly connect every learner to real-world employment.
 badge:
   text: 'Phase 0 — Documentation'
   link: /roadmap/
@@ -28,7 +28,7 @@ features:
       name: account-tree-outline
     link: /handbook/knowledge-graph/
   - title: Competency-based progression
-    description: Advance only when you prove mastery (90%+ threshold). No age gates, no seat-time requirements, no arbitrary deadlines.
+    description: Follow explicit prerequisites at your own pace. No age gates, no seat-time requirements, no arbitrary deadlines.
     icon:
       type: iconify
       collection: material-symbols

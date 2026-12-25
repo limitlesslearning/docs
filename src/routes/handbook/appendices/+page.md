@@ -1,34 +1,46 @@
 ---
 title: 20. Appendices
-description: Klados Handbook Section 20 — intended scope and open questions.
+description: Schema summary, fixtures, AI prompt library, and change log pointers for the Klados Handbook.
 ---
 
-:::warning[Status: needs drafting]
-This section is listed in the Klados Handbook table of contents (the source document was titled Platform Bible) but was not present in the source notebook transcription. Scope and open questions below are inferred from the TOC only.
+:::tip[Status: Drafted — Phase 1]
+Concise Phase 1 draft, written with the Round 2 decisions approved on 2026-12-25.
 :::
 
-## Intended scope
+## 20.1 SurrealDB Schema Summary
 
-From the Platform Bible v1.0 table of contents:
+The Phase 1 schema is defined in [Section 5](/handbook/knowledge-graph/) and [Section 6](/handbook/content-system/). Summary:
 
-- 20.1 Full SurrealDB Schema (ready-to-run)
-- 20.2 AI Prompt Library (all prompts with versions)
-- 20.3 Sample Content Mapping Examples
-- 20.4 Investor / Partner One-Pager
-- 20.5 Comparison Tables
-- 20.6 Change Log & Future Feature Backlog
+- `concept`: `labels` and `descriptions` (`TYPE object FLEXIBLE`, BCP-47 keys including `ml`), `domain`, `stage`, `tier` (1..30), `audience_rating`, `publication`, lifecycle `status`, `superseded_by`, `deleted_at`.
+- `resource` and `content_link`: the single resource model. YouTube resources store only `video_id`, Klados-authored title and notes, and `link_status`.
+- `requires` and other relation tables: `(A)-[requires]->(B)` means “A depends on B”; writes are checked for cycles and self-edges inside a transaction.
+- `progress` and `notes`: private to the owner, scoped by `WHERE user = $userId` in `hooks.server.ts`.
+- `node_revision` and `audit_log`: append-only.
 
-## Open questions
+A ready-to-run schema file belongs in `limitlesslearning/platform` under `db/schema/`.
 
-:::caution[Open questions — not settled decisions]
-These are questions to resolve while drafting, not answers:
+## 20.2 AI Prompt Library
 
-1. Can schema fragments already published in Sections 5–9 be consolidated into 20.1 without duplication?
-2. What versioning scheme applies to the AI prompt library?
-3. Is the investor/partner one-pager public docs or a separate private artifact?
-:::
+Admin AI curation prompts are version-controlled with the platform engine. Phase 1 makes zero user-triggered LLM calls, and every AI-assisted proposal is reviewed by a human.
+
+## 20.3 Synthetic Fixture
+
+`platform/db/fixtures/` contains a 10-node synthetic fixture in JSON, with invented concepts, resources, and edges, so contributors and CI can boot the engine locally without live data.
+
+## 20.4 Partner One-Pager
+
+Not drafted. Whether a partner one-pager is public remains open.
+
+## 20.5 Comparison Tables
+
+See the comparison in [Section 4.2](/handbook/solution/).
+
+## 20.6 Change Log
+
+Handbook decisions are recorded in the [decision log](/decisions/), and draft status is tracked on the [status dashboard](/status/).
 
 ## Related
 
+- [Knowledge Graph](/handbook/knowledge-graph/)
+- [Project Structure](/handbook/project-structure/)
 - [Status dashboard](/status/)
-- [Decision log](/decisions/)

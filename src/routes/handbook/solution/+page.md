@@ -4,7 +4,7 @@ description: The graph paradigm shift, unique value propositions, why the combin
 ---
 
 :::tip[Status: Drafted]
-Final Draft v1.0 — Ready for Review (from the Klados Handbook source, originally titled Platform Bible).
+Final Draft v1.0 — Ready for Review.
 :::
 
 ## 4.1 The Klados Paradigm Shift
@@ -70,7 +70,7 @@ Every part of the system — graph, policies, tech stack, roles, permissions —
 
 ## 4.4 Proof-of-Concept Logic: Why It Scales, Stays Free, and Defeats Gaming
 
-- **Scalability:** SurrealDB’s native graph + Bun/ElysiaJS backend + AI automation means millions of nodes and users are feasible on modest infrastructure. Content discovery runs nightly; assessments are generated uniquely per learner.
+- **Scalability:** SurrealDB’s native graph behind a SvelteKit application on Bun means large numbers of nodes and users are feasible on modest infrastructure. In Phase 1 the founding steward curates content, with budget-capped AI assistance and human review.
 - **Free for Learners Forever:** Revenue is 100% decoupled from learners. Phase 1–2 are founder-funded; Phase 3+ revenue comes only from non-learner sources such as companies, partners, and grants (Section 2.4.1). There are no learner-facing paid goods. Open-source tooling and community contributions keep costs near zero.
 - **Defeats Gaming (Phase 2+):** Later-phase integrity proposals are collected in the [RFCs](/handbook/rfcs/). Phase 1 has no exams, coins, or credentials, so there is nothing of value to game.
 - **Adoption Flywheel:** Start narrow (CS + Math, curated in Founding Steward Mode), grow a contributor community, then add verified mastery. Real success stories spread faster than any marketing.
@@ -78,10 +78,10 @@ Every part of the system — graph, policies, tech stack, roles, permissions —
 
 ## 4.5 Phase 1 MVP: Founding Steward Mode
 
-Round 1 decisions (2026-12-25) lock an ultra-lean Phase 1. The full specification and graduation triggers are in [Section 14](/handbook/roadmap-phases/).
+Round 1 and Round 2 decisions (2026-12-25) lock an ultra-lean Phase 1. The full specification and graduation triggers are in [Section 14](/handbook/roadmap-phases/).
 
-- **Founding Steward Mode.** An admin (the founding steward) creates nodes, adds content, and connects nodes, both with AI assistance and manually. Every graph change is written to a **public audit log**. A transparent curator rubric lets contributors earn trust — for example, 3 merged content pull requests make a contributor a trusted curator.
-- **Zero content locking, optional login.** Every node and all content are publicly readable without logging in. Logged-out visitors keep progress and notes in the browser (`localStorage`) and can export them as JSON. An optional cloud login (18+ in Phase 1) syncs **strictly private** Markdown notes and progress, hard-capped at 50 KB per note and 500 notes per user, with zero file uploads and protected by Turnstile plus rate limits.
+- **Founding Steward Mode.** An admin (the founding steward) creates nodes, adds content, and connects nodes, both with AI assistance and manually, in the role-gated `/admin` Steward UI. The graph is stored only in SurrealDB, the sole canonical store. Every graph change is written to append-only revision and audit tables. Curator grants are **Steward-vetted** and recorded in `audit_log`.
+- **Zero content locking, optional login.** Every node and all content are publicly readable without logging in. Logged-out and under-18 browsing is strictly read-only, with no saved progress. An optional cloud login (18+ in Phase 1) saves `progress.status` (`not_started | in_progress | completed`) and **strictly private** Markdown notes in SurrealDB, hard-capped at 50 KB per note and 500 notes per user, with zero file uploads and protected by Turnstile plus rate limits.
 - **No user-triggered AI.** Phase 1 makes zero user-triggered LLM calls. Admin AI curation runs within a hard $20–30/month spend cap on existing Hetzner/Dokploy infrastructure.
 - **Deferred.** Serious exams or tests, platform coins, credentials, and the incentive economy are not part of Phase 1. They are proposals in the [RFCs — Phase 2+ / Not in Phase 1](/handbook/rfcs/).
 - **Graduation.** Phase 1 moves to Phase 2 (Community Curation) at ≥100 published nodes, ≥200 active logged-in learners, and ≥10 vetted contributors. Phase 2 moves to Phase 3 (Verified Mastery & Credentials) at ≥1,000 MAU, ≥30% weekly return, and ≥3–5 pilot employers requesting verified proof.

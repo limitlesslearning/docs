@@ -4,18 +4,20 @@ description: Learner journey, dashboard and graph UI, learning modes, personaliz
 ---
 
 :::tip[Status: Drafted]
-Final Draft v1.0 — Ready for Review (from the Klados Handbook source, originally titled Platform Bible).
+Final Draft v1.0 — Ready for Review.
 :::
 
-## 7.0 Phase 1 Learning Experience (Round 1 decisions, 2026-12-25)
+## 7.0 Phase 1 Learning Experience (Round 1 and Round 2 decisions, 2026-12-25)
 
 Phase 1 is deliberately small. Later subsections describe the longer-term experience; where they mention accounts, diagnostics, assessments, credentials, coins, or AI recommendations, those are later-phase ideas unless stated otherwise.
 
 - **Public reading, no login required.** Every node and all content are readable logged out. There is zero content locking.
-- **Browser-local progress and notes.** Logged-out visitors keep progress and notes in `localStorage` and can export them as JSON at any time.
-- **Optional login, 18+ in Phase 1.** Cloud login syncs **strictly private** Markdown notes and progress. Limits: ≤50 KB per note, ≤500 notes per user, zero file uploads, protected by Turnstile and rate limits. Cloud accounts are limited to adults (18+) until verifiable parental consent is built in Phase 2+ (Section 17).
-- **Tag the content, not the child.** Nodes carry a Curriculum Stage (`Primary | Secondary | Undergrad | Advanced`) and an `audience_rating` (`universal` or `mature_topic`). Phase 1 stores no age or date of birth. Anonymous visitors choose a stage filter, stored in `localStorage`.
-- **Deterministic next steps.** Suggested next steps come only from graph prerequisites and the visitor’s chosen stage. There is no behavioural profiling (India DPDP Act §9(3), US COPPA).
+- **Logged-out and under-18 browsing is strictly read-only.** Phase 1 saves no progress and no notes for logged-out visitors or for visitors under 18.
+- **Optional login, 18+ in Phase 1.** Logged-in learners aged 18+ can save progress and **strictly private** Markdown notes in SurrealDB. Progress is stored as `progress.status`, one of `not_started | in_progress | completed`. Note limits: ≤50 KB per note, ≤500 notes per user, zero file uploads, protected by Turnstile and rate limits at the Cloudflare/proxy edge. Cloud accounts are limited to adults (18+) until verifiable parental consent is built in Phase 2+ (Section 17).
+- **Deferred browser-local progress.** Anonymous progress kept in the browser (`localStorage`) and merging it into an account at login are **deferred to Phase 2+**.
+- **Tag the content, not the child.** Nodes carry a Curriculum Stage (`Primary | Secondary | Undergrad | Advanced`) and an `audience_rating` (`universal` or `mature_topic`). Phase 1 stores no age or date of birth. Signup and login show a neutral client-side 18+ screen (Section 17.5).
+- **Deterministic next steps.** Suggested next steps come only from graph prerequisites and the Curriculum Stage the visitor chooses for the current view. There is no behavioural profiling (India DPDP Act §9(3), US COPPA).
+- **Active logged-in learner:** a logged-in learner with **at least one progress or note write in the last 30 days**. This uses only the learner’s own saved records, with zero behavioural tracking ([Section 18](/handbook/impact-kpis/)).
 - **No user-triggered LLM calls**, no serious exams or tests, no coins, and no 1:1 mentorship in Phase 1.
 
 
@@ -34,7 +36,7 @@ The entire user experience is built around one continuous, frictionless journey 
 - Learner opens the interactive graph or AI-recommended path.
 - Chooses a concept → sees linked content (YouTube embeds + alternatives from Section 6).
 - Reads linked content, practises, and marks progress. Nothing is locked: every node stays readable regardless of progress.
-- Progress is saved in the browser (`localStorage`) when logged out, or synced privately to the account when logged in.
+- Logged-out and under-18 visitors read without saved progress. Logged-in learners aged 18+ can mark a concept `not_started`, `in_progress`, or `completed`; this is saved privately in SurrealDB.
 
 ### Phase C – Mastery & Credentialing (Phase 2+)
 
@@ -113,7 +115,7 @@ All recommendations are explainable — learner can click “Why this path?” t
 
 Phase 2 feature (desktop client using Tauri + SvelteKit):
 
-- Offline cache of Klados-owned CC BY-SA text, notes, and the learner’s progress only. YouTube videos are played only as `youtube-nocookie.com` embeds while online and are never downloaded or cached.
+- Offline cache of Klados-authored text, notes, and the learner’s progress only. YouTube videos are played only as `youtube-nocookie.com` embeds while online and are never downloaded or cached.
 - Local assessment engine runs a subset of AI-generated questions (pre-cached).
 - Progress syncs automatically when back online (conflict-free via SurrealDB timestamps).
 - System tray notifications for review requests or graph updates.
@@ -123,7 +125,7 @@ This ensures learners in low-bandwidth or remote areas (Section 3.1.4) never los
 
 ## 7.6 Community & Collaboration Features
 
-- **Real-time Discussion:** WebSocket-powered threaded forums attached to every concept node. Verified learners only (Security Circles).
+- **Real-time Discussion:** WebSocket-powered threaded forums attached to every concept node. Verified learners only.
 - **Collaborative Projects:** Multi-user project rooms where learners can co-edit code, documents, or simulations in real time (Tauri + Yjs CRDT for offline sync).
 - **Peer Help System:** “Request Review” or “Ask for Explanation” buttons — matched to reviewers who have already mastered the concept.
 - **Study Groups:** AI-suggested or manual groups based on current levels and time zones.

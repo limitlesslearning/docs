@@ -8,7 +8,7 @@ This chapter is a proposal for Phase 2 or later. It is **not** part of the Phase
 :::
 
 :::tip[Status: Drafted]
-Final Draft v1.0 — Ready for Review (from the Klados Handbook source, originally titled Platform Bible).
+Final Draft v1.0 — Ready for Review.
 :::
 
 ## 9.1 Verifiable Credentials & Assurance Tiers

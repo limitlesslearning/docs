@@ -7,7 +7,7 @@
 
 # Klados Docs
 
-Public documentation site for **Klados** — a free-for-learners, open-source global knowledge graph with mastery-based progression and verifiable credentials linked to jobs.
+Public documentation site for **Klados** — a free-for-learners global knowledge graph with mastery-based progression and verifiable credentials linked to jobs. The platform engine is open source (AGPL-3.0); the live graph data is Klados-stewarded and free to read.
 
 - **Live site (planned):** [https://limitlesslearning.github.io/docs/](https://limitlesslearning.github.io/docs/)
 - **Source of truth:** Klados Handbook v1.0 (living draft)
@@ -20,6 +20,8 @@ Public documentation site for **Klados** — a free-for-learners, open-source gl
 | --- | --- |
 | Site code, config, workflows, theme customization | [MIT](./LICENSE) |
 | Documentation content under `src/routes/**/*.md` | [CC BY-SA 4.0](./LICENSE-CONTENT) |
+| Platform engine (`limitlesslearning/platform`) | AGPL-3.0 |
+| Live SurrealDB graph, nodes, content, and dynamic data | Klados-stewarded; free to read for learners; not an open-source Git dataset |
 
 ## Local development
 

@@ -54,5 +54,6 @@ By contributing, you agree that your contribution is licensed as follows:
 | Documentation site code and configuration | [MIT](./LICENSE) |
 | Platform server (in `limitlesslearning/platform`, when it lands) | AGPL-3.0 |
 | SDKs | MIT |
+| Live SurrealDB graph, nodes, content, and dynamic data | Klados-stewarded; free to read for learners; not open-sourced as a Git dataset |
 
 The split is locked as decision 7 (Q9) in the [Decision log](https://limitlesslearning.github.io/docs/decisions/). Nobody from Klados will ask for your passwords, keys, or tokens, in an issue or anywhere else.
